@@ -232,17 +232,66 @@
     background: var(--surface);
   }
 
-  /* Marquee Ticker */
+  /* Marquee Ticker (Dual-Band Architectural Strip) */
   .marquee-wrap {
-    border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
-    background: var(--surface); padding: 1.15rem 0; overflow: hidden; white-space: nowrap;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, rgba(200, 241, 53, 0.025) 0%, var(--surface) 45%, rgba(10, 11, 13, 0.95) 100%);
+    overflow: hidden;
+    white-space: nowrap;
+    position: relative;
   }
-  .marquee-track { display: inline-flex; align-items: center; gap: 2.4rem; animation: marquee 32s linear infinite; }
-  .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
+  .marquee-fade {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  }
+  .marquee-sub {
+    border-bottom: 1px solid var(--border);
+    padding: 0.55rem 0;
+    background: rgba(10, 11, 13, 0.55);
+  }
+  .marquee-sub-track {
+    display: inline-flex;
+    align-items: center;
+    gap: 2rem;
+    padding-right: 2rem;
+    animation: marquee-rev 38s linear infinite;
+  }
+  .marquee-sub-item {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .marquee-sub-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--accent-dim);
+    display: inline-block;
+  }
+  .marquee-main { padding: 1.45rem 0; }
+  .marquee-track {
+    display: inline-flex;
+    align-items: center;
+    gap: 2.8rem;
+    padding-right: 2.8rem;
+    animation: marquee 30s linear infinite;
+  }
+  .marquee-wrap:hover .marquee-track,
+  .marquee-wrap:hover .marquee-sub-track { animation-play-state: paused; }
   @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-  .m-item { font-size: clamp(1.05rem, 2vw, 1.4rem); font-weight: 700; letter-spacing: 0.03em; color: var(--text); }
+  @keyframes marquee-rev { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+  .m-node { display: inline-flex; align-items: baseline; gap: 0.65rem; transition: transform 0.25s var(--ease); }
+  .m-node:hover { transform: translateY(-2px); }
+  .m-idx { font-family: 'Fira Code', monospace; font-size: 0.65rem; color: var(--muted); letter-spacing: 0.08em; }
+  .m-item { font-size: clamp(1.25rem, 2.3vw, 1.85rem); font-weight: 700; letter-spacing: -0.01em; color: rgba(240, 238, 230, 0.9); transition: color 0.25s; }
+  .m-node:hover .m-item { color: #fff; }
   .m-item.em { font-family: 'Libre Baskerville', serif; font-style: italic; font-weight: 400; color: var(--accent); }
-  .m-dot { color: var(--muted); font-family: 'Fira Code', monospace; font-size: 0.8rem; }
+  .m-star { width: 14px; height: 14px; color: var(--accent); opacity: 0.72; flex-shrink: 0; animation: spin-slow 12s linear infinite; }
+  @keyframes spin-slow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 
   /* Sections */
   section { padding: clamp(4.5rem, 7vw, 7rem) var(--gutter); position: relative; }
@@ -428,7 +477,7 @@
   .reveal.visible { opacity: 1; transform: translateY(0); }
 
   @media (prefers-reduced-motion: reduce) {
-    .preloader { display: none; } .marquee-track { animation: none; }
+    .preloader { display: none; } .marquee-track, .marquee-sub-track, .m-star { animation: none; }
     .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; }
   }
 
@@ -447,6 +496,7 @@
     .cap-list, .eco-grid, .d-cols, .telemetry-grid { grid-template-columns: 1fr; }
     .t-cell { border-right: none; }
     .t-cell.span-2 { grid-column: span 1; }
+    .marquee-track { gap: 1.8rem; padding-right: 1.8rem; }
   }
 </style>
 </head>
@@ -525,19 +575,50 @@
 </section>
 
 <div class="marquee-wrap" aria-hidden="true">
-  <div class="marquee-track">
-    <span class="m-item">GTM Tracking</span><span class="m-dot">//</span>
-    <span class="m-item em">AI Voice Agents</span><span class="m-dot">//</span>
-    <span class="m-item">WHATSAPP AUTOMATION &amp; WEBHOOKS</span><span class="m-dot">//</span>
-    <span class="m-item em">n8n &amp; Latenode Pipelines</span><span class="m-dot">//</span>
-    <span class="m-item">CUSTOM APPS SCRIPT CRM</span><span class="m-dot">//</span>
-    <span class="m-item em">Power BI &amp; DAX Alerts</span><span class="m-dot">//</span>
-    <span class="m-item">GTM Tracking</span><span class="m-dot">//</span>
-    <span class="m-item em">AI Voice Agents</span><span class="m-dot">//</span>
-    <span class="m-item">WHATSAPP AUTOMATION &amp; WEBHOOKS</span><span class="m-dot">//</span>
-    <span class="m-item em">n8n &amp; Latenode Pipelines</span><span class="m-dot">//</span>
-    <span class="m-item">CUSTOM APPS SCRIPT CRM</span><span class="m-dot">//</span>
-    <span class="m-item em">Power BI &amp; DAX Alerts</span><span class="m-dot">//</span>
+  <div class="marquee-sub marquee-fade">
+    <div class="marquee-sub-track">
+      <span class="marquee-sub-item">Meta CAPI Deduplication</span><span class="marquee-sub-dot"></span>
+      <span class="marquee-sub-item">Vobiz SIP Telephony</span><span class="marquee-sub-dot"></span>
+      <span class="marquee-sub-item">FBC / FBP / GCLID Sync</span><span class="marquee-sub-dot"></span>
+      <span class="marquee-sub-item">Apollo B2B Enrichment</span><span class="marquee-sub-dot"></span>
+      <span class="marquee-sub-item">Stape Server-Side GTM</span><span class="marquee-sub-dot"></span>
+      <span class="marquee-sub-item">JS &amp; OTP Form Validation</span><span class="marquee-sub-dot"></span>
+      <span class="marquee-sub-item">Meta CAPI Deduplication</span><span class="marquee-sub-dot"></span>
+      <span class="marquee-sub-item">Vobiz SIP Telephony</span><span class="marquee-sub-dot"></span>
+      <span class="marquee-sub-item">FBC / FBP / GCLID Sync</span><span class="marquee-sub-dot"></span>
+      <span class="marquee-sub-item">Apollo B2B Enrichment</span><span class="marquee-sub-dot"></span>
+      <span class="marquee-sub-item">Stape Server-Side GTM</span><span class="marquee-sub-dot"></span>
+      <span class="marquee-sub-item">JS &amp; OTP Form Validation</span><span class="marquee-sub-dot"></span>
+    </div>
+  </div>
+  <div class="marquee-main marquee-fade">
+    <div class="marquee-track">
+      <span class="m-node"><span class="m-idx">01</span><span class="m-item">GTM Tracking</span></span>
+      <svg class="m-star" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0L9.8 6.2L16 8L9.8 9.8L8 16L6.2 9.8L0 8L6.2 6.2Z"/></svg>
+      <span class="m-node"><span class="m-idx">02</span><span class="m-item em">AI Voice Agents</span></span>
+      <svg class="m-star" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0L9.8 6.2L16 8L9.8 9.8L8 16L6.2 9.8L0 8L6.2 6.2Z"/></svg>
+      <span class="m-node"><span class="m-idx">03</span><span class="m-item">WHATSAPP AUTOMATION &amp; WEBHOOKS</span></span>
+      <svg class="m-star" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0L9.8 6.2L16 8L9.8 9.8L8 16L6.2 9.8L0 8L6.2 6.2Z"/></svg>
+      <span class="m-node"><span class="m-idx">04</span><span class="m-item em">n8n &amp; Latenode Pipelines</span></span>
+      <svg class="m-star" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0L9.8 6.2L16 8L9.8 9.8L8 16L6.2 9.8L0 8L6.2 6.2Z"/></svg>
+      <span class="m-node"><span class="m-idx">05</span><span class="m-item">CUSTOM APPS SCRIPT CRM</span></span>
+      <svg class="m-star" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0L9.8 6.2L16 8L9.8 9.8L8 16L6.2 9.8L0 8L6.2 6.2Z"/></svg>
+      <span class="m-node"><span class="m-idx">06</span><span class="m-item em">Power BI &amp; DAX Alerts</span></span>
+      <svg class="m-star" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0L9.8 6.2L16 8L9.8 9.8L8 16L6.2 9.8L0 8L6.2 6.2Z"/></svg>
+
+      <span class="m-node"><span class="m-idx">01</span><span class="m-item">GTM Tracking</span></span>
+      <svg class="m-star" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0L9.8 6.2L16 8L9.8 9.8L8 16L6.2 9.8L0 8L6.2 6.2Z"/></svg>
+      <span class="m-node"><span class="m-idx">02</span><span class="m-item em">AI Voice Agents</span></span>
+      <svg class="m-star" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0L9.8 6.2L16 8L9.8 9.8L8 16L6.2 9.8L0 8L6.2 6.2Z"/></svg>
+      <span class="m-node"><span class="m-idx">03</span><span class="m-item">WHATSAPP AUTOMATION &amp; WEBHOOKS</span></span>
+      <svg class="m-star" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0L9.8 6.2L16 8L9.8 9.8L8 16L6.2 9.8L0 8L6.2 6.2Z"/></svg>
+      <span class="m-node"><span class="m-idx">04</span><span class="m-item em">n8n &amp; Latenode Pipelines</span></span>
+      <svg class="m-star" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0L9.8 6.2L16 8L9.8 9.8L8 16L6.2 9.8L0 8L6.2 6.2Z"/></svg>
+      <span class="m-node"><span class="m-idx">05</span><span class="m-item">CUSTOM APPS SCRIPT CRM</span></span>
+      <svg class="m-star" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0L9.8 6.2L16 8L9.8 9.8L8 16L6.2 9.8L0 8L6.2 6.2Z"/></svg>
+      <span class="m-node"><span class="m-idx">06</span><span class="m-item em">Power BI &amp; DAX Alerts</span></span>
+      <svg class="m-star" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0L9.8 6.2L16 8L9.8 9.8L8 16L6.2 9.8L0 8L6.2 6.2Z"/></svg>
+    </div>
   </div>
 </div>
 
@@ -570,8 +651,6 @@
 
     <div class="about-info">
       <div class="info-row"><span class="info-key">role</span><span class="info-val">Product Manager (Technical Implementation)</span></div>
-      <div class="info-row"><span class="info-key">company</span><span class="info-val">DigitalROI (Joined Aug 30, 2021)</span></div>
-      <div class="info-row"><span class="info-key">experience</span><span class="info-val">5.5 Years at DigitalROI</span></div>
       <div class="info-row"><span class="info-key">team_managed</span><span class="info-val">5 Specialists (Design, Automation, Analytics)</span></div>
       <div class="info-row"><span class="info-key">location</span><span class="info-val">Pune, Maharashtra</span></div>
       <div class="info-row"><span class="info-key">education</span><span class="info-val">B.E. Mechanical</span></div>
